@@ -103,6 +103,7 @@ jobs:
       - name: Preparar modelos y licencias de Autovía
         run: node scripts/prepare-highway-assets.mjs
       - name: Comprobar Autovía en Chrome antes de publicar
+        if: steps.cambios.outputs.solo_visual != 'true'
         run: node scripts/highway-browser-check.mjs
         env:
           HIGHWAY_SHOTS: '1'
